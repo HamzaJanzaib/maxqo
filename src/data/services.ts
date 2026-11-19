@@ -8,6 +8,14 @@ export interface ServiceItem {
   outcomes: string[];
   deliverables: string[];
   process: string[];
+  pricing?: PricingTier[];
+  pricingNote?: string;
+}
+
+export interface PricingTier {
+  name: string;
+  price: string;
+  note?: string;
 }
 
 export const services: ServiceItem[] = [
@@ -32,6 +40,11 @@ export const services: ServiceItem[] = [
       'Ongoing support & iteration',
     ],
     process: ['Discovery & sitemap', 'Design & prototype', 'Build & launch', 'Measure & improve'],
+    pricing: [
+      { name: 'Business', price: '$399' },
+      { name: 'E-commerce', price: '$799' },
+      { name: 'Full stack', price: 'From $1,200', note: 'Depending on scope' },
+    ],
   },
   {
     id: 'software',
@@ -54,6 +67,7 @@ export const services: ServiceItem[] = [
       'Maintenance & feature roadmaps',
     ],
     process: ['Map workflows', 'Prototype & validate', 'Build & integrate', 'Ship & support'],
+    pricing: [{ name: 'Custom software', price: 'From $2,000', note: 'Depending on scope' }],
   },
   {
     id: 'marketing',
@@ -76,6 +90,12 @@ export const services: ServiceItem[] = [
       'Analytics & attribution',
     ],
     process: ['Audit & goals', 'Strategy & creative', 'Launch & optimise', 'Report & scale'],
+    pricing: [
+      { name: 'Basic', price: '$400' },
+      { name: 'Deluxe', price: '$999' },
+      { name: 'Elite', price: '$1,999' },
+    ],
+    pricingNote: 'Ad budget not included.',
   },
   {
     id: 'design',

@@ -80,6 +80,25 @@ export const Services: React.FC = () => {
                   ))}
                 </ul>
               </div>
+              {service.pricing && (
+                <div className="sm:col-span-2">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-ink mb-4">
+                    Pricing
+                  </h3>
+                  <div className="grid sm:grid-cols-3 gap-3">
+                    {service.pricing.map((tier) => (
+                      <div key={tier.name} className="bg-white border border-line rounded-lg p-4">
+                        <p className="text-sm font-medium text-muted">{tier.name}</p>
+                        <p className="font-display text-2xl font-bold text-ink mt-1">{tier.price}</p>
+                        {tier.note && <p className="text-xs text-muted mt-1">{tier.note}</p>}
+                      </div>
+                    ))}
+                  </div>
+                  {service.pricingNote && (
+                    <p className="text-xs text-muted mt-3">{service.pricingNote}</p>
+                  )}
+                </div>
+              )}
               <div className="sm:col-span-2 pt-2">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-ink mb-4">
                   Typical process
